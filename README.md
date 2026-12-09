@@ -1,6 +1,6 @@
 # CareScope — CPS4003 Healthcare Dashboard
 
-A Python 3.12+ desktop application for exploring a synthetic healthcare admissions dataset: load, validate, search, analyse, chart and export.
+A Python 3.12+ desktop application for exploring synthetic healthcare admissions. The assessment report is deliberately **not** included.
 
 ## Start on Windows
 
@@ -10,13 +10,13 @@ A Python 3.12+ desktop application for exploring a synthetic healthcare admissio
 4. Install plotting support: `.venv\Scripts\python -m pip install -r requirements.txt`
 5. Start: `.venv\Scripts\python main.py`
 
-In PyCharm select that environment as the project interpreter and run `main.py`. The batch launcher (`start_windows.bat`) uses the globally installed Python 3; the commands above are preferred for a virtual environment.
+In PyCharm select that environment as the project interpreter and run `main.py`. The batch launcher uses a globally installed Python 3.12; the commands above are preferred for a virtual environment.
 
 On macOS/Linux use `python3` in place of `py -3.12` and `.venv/bin/python` instead of `.venv\Scripts\python`. Linux requires OS-provided Tk support (often `python3-tk`) and a graphical desktop. No server, database, API key or Internet connection is needed after dependency installation.
 
 ## Dataset
 
-`data/healthcare_dataset.csv` is the supplied assessment dataset (synthetic, Windows-1252 encoded). It has 499 data rows and loads as **498 valid records plus 1 rejected row** (line 134, negative billing amount), which is reported on the Data quality page. `data/demo_healthcare.csv` holds 500 reproducible, fabricated demonstration records for **Load demo**; regenerate it with `python generate_demo.py`. The demo is not assessment data.
+The university's `healthcare_dataset.csv` was **not supplied** with the brief. `data/demo_healthcare.csv` contains 500 reproducible, fabricated demonstration records, with no real patient information. These are not the assessment records. Use **Load CSV** to select the actual supplied file before evaluating or submitting the project. **Load demo** makes the application immediately demonstrable. Regenerate it with `python generate_demo.py`.
 
 Required headers are defined in `healthcare/data.py`. The brief's misspellings `Data of Admission` and `Dischard Date` are accepted alongside the canonical headers. Dates accept ISO `YYYY-MM-DD` or British `DD/MM/YYYY`. The importer reads UTF-8 (with or without BOM) and Windows-1252. Billing accepts plain numbers and UK-formatted amounts such as `£18,856.28`. Negative bills are rejected and listed under **Data quality**. Random capitalisation in patient names (the supplied file has it in almost every row) is normalised for display, search and duplicate detection. A blank Doctor, Hospital, Insurance Provider or Medication is recorded as `Unknown` with a warning rather than discarding the row. Unknown extra columns are ignored. Duplicate canonical headers and missing required columns reject the file; malformed records are rejected individually, with source line and reason.
 
@@ -34,7 +34,7 @@ Required headers are defined in `healthcare/data.py`. The brief's misspellings `
 
 ## Tests
 
-Run `python -m unittest discover -v` from this folder. 63 tests; the 10 that need a display skip themselves when none is available. Tests require Matplotlib. `evidence/automated-tests.txt` contains actual captured execution. `evidence/verification.md` separates automated verification from desktop checks requiring a local graphical session.
+Run `python -m unittest discover -v` from this folder. 61 tests; the 8 that need a display or the supplied CSV skip themselves when unavailable. Tests require Matplotlib. `evidence/automated-tests.txt` contains actual captured execution. `evidence/verification.md` separates automated verification from desktop checks requiring a local graphical session.
 
 ## Methods and limitations
 
@@ -46,6 +46,6 @@ Monthly series includes zero-count months between first and last observed admiss
 
 Names-only replacement is **not full anonymisation**: dates, hospitals and demographic combinations remain. Export responsibly. CSV strings beginning with spreadsheet formula characters are prefixed with an apostrophe; numeric fields remain numeric. Files stay local; existing exports can be overwritten after the save dialog's confirmation. The GUI loads synchronously; designed for the brief's 500 rows rather than millions.
 
-## Provenance
+## Assessment and ownership
 
-This project was developed with generative-AI assistance. What was generated, by which tools, and how it was reviewed is recorded in `GENAI_DECLARATION.md`. Verification evidence is in `evidence/verification.md`.
+The brief assesses the separate report, development process, individual ownership and ability to explain code, as well as software. This package cannot guarantee a grade. Read `GENAI_DECLARATION.md`, understand and adapt the application, run it with the supplied dataset, and maintain your own honest development evidence. Included technical notes are supporting documentation, **not an 1800-word report**. Do not invent development history or claim generated code as unaided work.
